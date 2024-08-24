@@ -1,14 +1,17 @@
---- pkg-plist.orig	2021-08-18 15:37:08 UTC
-+++ pkg-plist
-@@ -10,7 +10,6 @@ bin/valgrind-listener
+--- pkg-plist.orig	2024-08-21 10:48:53.540627000 +0200
++++ pkg-plist	2024-08-23 12:17:21.155916000 +0200
+@@ -8,10 +8,8 @@
+ bin/valgrind-di-server
+ bin/valgrind-listener
  bin/vgdb
+-include/valgrind/cachegrind.h
  include/valgrind/callgrind.h
  include/valgrind/config.h
 -include/valgrind/dhat.h
  include/valgrind/drd.h
  include/valgrind/helgrind.h
  include/valgrind/libvex.h
-@@ -75,26 +74,23 @@ include/valgrind/pub_tool_xarray.h
+@@ -76,26 +74,23 @@
  include/valgrind/pub_tool_xtmemory.h
  include/valgrind/pub_tool_xtree.h
  include/valgrind/valgrind.h
@@ -39,7 +42,7 @@
  include/valgrind/vki/vki-posixtypes-ppc32-linux.h
  include/valgrind/vki/vki-posixtypes-ppc64-linux.h
  include/valgrind/vki/vki-posixtypes-s390x-linux.h
-@@ -102,24 +98,21 @@ include/valgrind/vki/vki-posixtypes-x86-
+@@ -103,24 +98,21 @@
  include/valgrind/vki/vki-ppc32-linux.h
  include/valgrind/vki/vki-ppc64-linux.h
  include/valgrind/vki/vki-s390x-linux.h
@@ -66,10 +69,29 @@
  include/valgrind/vki/vki-x86-linux.h
  include/valgrind/vki/vki-xen-domctl.h
  include/valgrind/vki/vki-xen-evtchn.h
-@@ -135,167 +128,142 @@ include/valgrind/vki/vki-xen-version.h
+@@ -136,171 +128,162 @@
  include/valgrind/vki/vki-xen-x86.h
  include/valgrind/vki/vki-xen-xsm.h
  include/valgrind/vki/vki-xen.h
+-%%AMD64%%lib/valgrind/libcoregrind-amd64-freebsd.a
+-%%X86%%lib/valgrind/libcoregrind-x86-freebsd.a
+-%%AMD64%%lib/valgrind/libgcc-sup-amd64-freebsd.a
+-%%X86%%lib/valgrind/libgcc-sup-x86-freebsd.a
+-%%AMD64%%lib/valgrind/libreplacemalloc_toolpreload-amd64-freebsd.a
+-%%X86%%lib/valgrind/libreplacemalloc_toolpreload-x86-freebsd.a
+-%%AMD64%%lib/valgrind/libvex-amd64-freebsd.a
+-%%X86%%lib/valgrind/libvex-x86-freebsd.a
+-%%AMD64%%lib/valgrind/libvexmultiarch-amd64-freebsd.a
+-%%X86%%lib/valgrind/libvexmultiarch-x86-freebsd.a
++%%AMD64%%lib/valgrind/libcoregrind-amd64-dragonfly.a
++%%X86%%lib/valgrind/libcoregrind-x86-dragonfly.a
++%%AMD64%%lib/valgrind/libreplacemalloc_toolpreload-amd64-dragonfly.a
++%%X86%%lib/valgrind/libreplacemalloc_toolpreload-x86-dragonfly.a
++%%AMD64%%lib/valgrind/libvex-amd64-dragonfly.a
++%%X86%%lib/valgrind/libvex-x86-dragonfly.a
++%%AMD64%%lib/valgrind/libvexmultiarch-amd64-dragonfly.a
++%%X86%%lib/valgrind/libvexmultiarch-x86-dragonfly.a
+ libdata/pkgconfig/valgrind.pc
 -libexec/valgrind/32bit-core-valgrind-s1.xml
 -libexec/valgrind/32bit-core-valgrind-s2.xml
 -libexec/valgrind/32bit-core.xml
@@ -110,6 +132,9 @@
 -%%AMD64%%libexec/valgrind/callgrind-amd64-freebsd
 -%%X86%%libexec/valgrind/callgrind-x86-freebsd
 -libexec/valgrind/default.supp
+-libexec/valgrind/dh_view.css
+-libexec/valgrind/dh_view.html
+-libexec/valgrind/dh_view.js
 -%%AMD64%%libexec/valgrind/dhat-amd64-freebsd
 -%%X86%%libexec/valgrind/dhat-x86-freebsd
 -%%AMD64%%libexec/valgrind/drd-amd64-freebsd
@@ -124,16 +149,6 @@
 -libexec/valgrind/i386-linux-valgrind.xml
 -%%AMD64%%libexec/valgrind/lackey-amd64-freebsd
 -%%X86%%libexec/valgrind/lackey-x86-freebsd
--%%AMD64%%lib/valgrind/libcoregrind-amd64-freebsd.a
--%%X86%%lib/valgrind/libcoregrind-x86-freebsd.a
--%%AMD64%%lib/valgrind/libgcc-sup-amd64-freebsd.a
--%%X86%%lib/valgrind/libgcc-sup-x86-freebsd.a
--%%AMD64%%lib/valgrind/libreplacemalloc_toolpreload-amd64-freebsd.a
--%%X86%%lib/valgrind/libreplacemalloc_toolpreload-x86-freebsd.a
--%%AMD64%%lib/valgrind/libvex-amd64-freebsd.a
--%%X86%%lib/valgrind/libvex-x86-freebsd.a
--%%AMD64%%lib/valgrind/libvexmultiarch-amd64-freebsd.a
--%%X86%%lib/valgrind/libvexmultiarch-x86-freebsd.a
 -%%AMD64%%libexec/valgrind/massif-amd64-freebsd
 -%%X86%%libexec/valgrind/massif-x86-freebsd
 -%%AMD64%%libexec/valgrind/memcheck-amd64-freebsd
@@ -208,6 +223,8 @@
 -libexec/valgrind/s390x-linux64.xml
 -libexec/valgrind/s390x-vx-linux-valgrind.xml
 -libexec/valgrind/s390x-vx-linux.xml
+-libexec/valgrind/valgrind-monitor-def.py
+-libexec/valgrind/valgrind-monitor.py
 -%%AMD64%%libexec/valgrind/vgpreload_core-amd64-freebsd.so
 -%%X86%%libexec/valgrind/vgpreload_core-x86-freebsd.so
 -%%AMD64%%libexec/valgrind/vgpreload_dhat-amd64-freebsd.so
@@ -255,24 +272,29 @@
 +lib/valgrind/arm-vfpv3.xml
 +lib/valgrind/arm-with-vfpv3-valgrind.xml
 +lib/valgrind/arm-with-vfpv3.xml
-+lib/valgrind/cachegrind-amd64-dragonfly
-+lib/valgrind/callgrind-amd64-dragonfly
 +lib/valgrind/default.supp
-+lib/valgrind/drd-amd64-dragonfly
-+lib/valgrind/exp-bbv-amd64-dragonfly
-+lib/valgrind/exp-dhat-amd64-dragonfly
-+lib/valgrind/exp-sgcheck-amd64-dragonfly
-+lib/valgrind/getoff-amd64-dragonfly
-+lib/valgrind/helgrind-amd64-dragonfly
++%%AMD64%%lib/valgrind/cachegrind-amd64-dragonfly
++%%AMD64%%lib/valgrind/callgrind-amd64-dragonfly
++%%X86%%lib/valgrind/callgrind-x86-dragonfly
++%%AMD64%%lib/valgrind/exp-dhat-amd64-dragonfly
++%%X86%%lib/valgrind/dhat-x86-dragonfly
++%%AMD64%%lib/valgrind/drd-amd64-dragonfly
++%%X86%%lib/valgrind/drd-x86-dragonfly
++%%AMD64%%lib/valgrind/exp-bbv-amd64-dragonfly
++%%X86%%lib/valgrind/exp-bbv-x86-dragonfly
++%%AMD64%%lib/valgrind/exp-sgcheck-amd64-dragonfly
++%%AMD64%%lib/valgrind/getoff-amd64-dragonfly
++%%X86%%lib/valgrind/getoff-x86-dragonfly
++%%AMD64%%lib/valgrind/helgrind-amd64-dragonfly
++%%X86%%lib/valgrind/helgrind-x86-dragonfly
 +lib/valgrind/i386-coresse-valgrind.xml
 +lib/valgrind/i386-linux-valgrind.xml
-+lib/valgrind/lackey-amd64-dragonfly
-+lib/valgrind/libcoregrind-amd64-dragonfly.a
-+lib/valgrind/libreplacemalloc_toolpreload-amd64-dragonfly.a
-+lib/valgrind/libvex-amd64-dragonfly.a
-+lib/valgrind/libvexmultiarch-amd64-dragonfly.a
-+lib/valgrind/massif-amd64-dragonfly
-+lib/valgrind/memcheck-amd64-dragonfly
++%%AMD64%%lib/valgrind/lackey-amd64-dragonfly
++%%X86%%lib/valgrind/lackey-x86-dragonfly
++%%AMD64%%lib/valgrind/massif-amd64-dragonfly
++%%X86%%lib/valgrind/massif-x86-dragonfly
++%%AMD64%%lib/valgrind/memcheck-amd64-dragonfly
++%%X86%%lib/valgrind/memcheck-x86-dragonfly
 +lib/valgrind/mips-cp0-valgrind-s1.xml
 +lib/valgrind/mips-cp0-valgrind-s2.xml
 +lib/valgrind/mips-cp0.xml
@@ -295,7 +317,8 @@
 +lib/valgrind/mips64-fpu.xml
 +lib/valgrind/mips64-linux-valgrind.xml
 +lib/valgrind/mips64-linux.xml
-+lib/valgrind/none-amd64-dragonfly
++%%AMD64%%lib/valgrind/none-amd64-dragonfly
++%%X86%%lib/valgrind/none-x86-dragonfly
 +lib/valgrind/power-altivec-valgrind-s1.xml
 +lib/valgrind/power-altivec-valgrind-s2.xml
 +lib/valgrind/power-altivec.xml
@@ -342,17 +365,19 @@
 +lib/valgrind/s390x-linux64.xml
 +lib/valgrind/s390x-vx-linux-valgrind.xml
 +lib/valgrind/s390x-vx-linux.xml
-+lib/valgrind/vgpreload_core-amd64-dragonfly.so
-+lib/valgrind/vgpreload_drd-amd64-dragonfly.so
-+lib/valgrind/vgpreload_exp-dhat-amd64-dragonfly.so
-+lib/valgrind/vgpreload_exp-sgcheck-amd64-dragonfly.so
-+lib/valgrind/vgpreload_helgrind-amd64-dragonfly.so
-+lib/valgrind/vgpreload_massif-amd64-dragonfly.so
-+lib/valgrind/vgpreload_memcheck-amd64-dragonfly.so
- libdata/pkgconfig/valgrind.pc
--libexec/valgrind/dh_view.css
--libexec/valgrind/dh_view.html
--libexec/valgrind/dh_view.js
++%%AMD64%%lib/valgrind/vgpreload_core-amd64-dragonfly.so
++%%X86%%lib/valgrind/vgpreload_core-x86-dragonfly.so
++%%AMD64%%lib/valgrind/vgpreload_exp-dhat-amd64-dragonfly.so
++%%X86%%lib/valgrind/vgpreload_dhat-x86-dragonfly.so
++%%AMD64%%lib/valgrind/vgpreload_drd-amd64-dragonfly.so
++%%X86%%lib/valgrind/vgpreload_drd-x86-dragonfly.so
++%%AMD64%%lib/valgrind/vgpreload_helgrind-amd64-dragonfly.so
++%%X86%%lib/valgrind/vgpreload_helgrind-x86-dragonfly.so
++%%AMD64%%lib/valgrind/vgpreload_massif-amd64-dragonfly.so
++%%X86%%lib/valgrind/vgpreload_massif-x86-dragonfly.so
++%%AMD64%%lib/valgrind/vgpreload_memcheck-amd64-dragonfly.so
++%X86%%lib/valgrind/vgpreload_memcheck-x86-dragonfly.so
++%%AMD64%%lib/valgrind/vgpreload_exp-sgcheck-amd64-dragonfly.so
  %%MANPAGES%%man/man1/callgrind_annotate.1.gz
  %%MANPAGES%%man/man1/callgrind_control.1.gz
  %%MANPAGES%%man/man1/cg_annotate.1.gz
@@ -363,3 +388,5 @@
  %%MANPAGES%%man/man1/valgrind-listener.1.gz
  %%MANPAGES%%man/man1/valgrind.1.gz
  %%MANPAGES%%man/man1/vgdb.1.gz
+-%%PORTDOCS%%%%DOCSDIR%%/valgrind_manual.pdf
+-%%PORTDOCS%%%%DOCSDIR%%/valgrind_manual.ps

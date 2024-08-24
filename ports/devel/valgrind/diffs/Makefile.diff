@@ -1,31 +1,59 @@
---- Makefile.orig	2021-08-18 15:54:37 UTC
-+++ Makefile
-@@ -1,10 +1,7 @@
- # Created by: Simon Barner <barner@gmx.de>
- 
+--- Makefile.orig	2024-08-21 10:47:57.519938000 +0200
++++ Makefile	2024-08-23 12:28:40.907784000 +0200
+@@ -1,49 +1,44 @@
++# Created by: Simon Barner <barner@gmx.de>
++
  PORTNAME=	valgrind
--PORTVERSION=	3.17.0.g20210319
--DISTVERSIONPREFIX=	freebsd-
--PORTREVISION=	0
+-PORTVERSION=	3.22.0
 -PORTEPOCH=	1
 +PORTVERSION=	3.15.0
  CATEGORIES=	devel
- MASTER_SITES=	https://valgrind.org/
+-MASTER_SITES=	SOURCEWARE/valgrind
++MASTER_SITES=	https://valgrind.org/
  
-@@ -27,19 +24,19 @@ LIB32_PATH?=	/usr/lib32/libc.so
- CONFLICTS=	valgrind-[0-9]*
+ MAINTAINER=	pjfloyd@wanadoo.fr
+ COMMENT=	Memory debugging and profiling tool
+-WWW=		https://www.valgrind.org/
  
- USE_GITHUB=	yes
--GH_ACCOUNT=	paulfloyd
--GH_PROJECT=	freebsd_valgrind
--GH_TAGNAME=	d333c54
-+GH_ACCOUNT=	1338-1
+ LICENSE=	GPLv2
+ LICENSE_FILE=	${WRKSRC}/COPYING
+ 
+ ONLY_FOR_ARCHS=	amd64 i386
+ 
+-USES=		autoreconf cpe gmake pathfix perl5 pkgconfig shebangfix \
+-		python:3.9+,run tar:bz2
++USES=		cpe pathfix pkgconfig gmake perl5 shebangfix autoreconf
+ USE_PERL5=	build
+-SHEBANG_FILES=	callgrind/callgrind_annotate.in callgrind/callgrind_control.in \
+-		cachegrind/cg_merge.in cachegrind/cg_diff.in \
+-		cachegrind/cg_annotate.in
+-GNU_CONFIGURE=	yes
+-CONFIGURE_ENV+=	ac_cv_path_PERL=${PERL}
+ 
++GNU_CONFIGURE=	yes
++SHEBANG_FILES=	callgrind/callgrind_annotate.in callgrind/callgrind_control.in
+ SSP_UNSAFE=	yes
+ LIB32_PATH?=	/usr/lib32/libc.so
+ 
+-CONFLICTS=	valgrind-devel
++CONFLICTS=	valgrind-[0-9]*
+ 
+-# Valgrind needs to read debuginfo from its own preload shared libraries
+-# (quote from README_PACKAGERS
+-#-- Don't strip the debug info off lib/valgrind/$platform/vgpreload*.so
+-#   in the installation tree.  Either Valgrind won't work at all, or it
+-#   will still work if you do, but will generate less helpful error
+-#   messages.)
+-STRIP=			# empty
++USE_GITHUB=	yes
++GH_ACCOUNT=	dan1338
 +GH_PROJECT=	valgrind-dragonfly
 +GH_TAGNAME=	dragonfly
  
- CONFIGURE_ENV+=	ac_cv_path_PERL=${PERL}
- 
- PORTDOCS=	html
+-PORTDOCS=		html
++CONFIGURE_ENV+=	ac_cv_path_PERL=${PERL}
++
++PORTDOCS=	html
  
  OPTIONS_DEFINE=		DOCS MANPAGES MPI
 -OPTIONS_DEFINE_amd64=	32BIT
@@ -35,35 +63,65 @@
 -OPTIONS_DEFAULT_amd64=	32BIT
 +OPTIONS_DEFAULT_x86_64=	32BIT
  .endif
- OPTIONS_SUB=	yes
+-OPTIONS_SUB=		yes
++OPTIONS_SUB=	yes
  
-@@ -54,7 +51,11 @@ MPI_LIB_DEPENDS=	libmpich.so:net/mpich
+ 32BIT_DESC=	Enable debugging of 32-bit programs (requires lib32)
+ MPI_DESC=	Enable build of MPI wrappers
+@@ -56,29 +51,44 @@
  
  .include <bsd.port.options.mk>
  
 -.if ${ARCH} == "amd64"
+-PLIST_SUB+=		AMD64=""
 +.if ${PORT_OPTIONS:MDOCS}
 +CONFIGURE_ARGS+=	--docdir=${DOCSDIR}
 +.endif
 +
 +.if ${ARCH} == "x86_64"
- PLIST_SUB+=	AMD64=""
++PLIST_SUB+=	AMD64=""
++PLIST_SUB+=	X86="@comment "
  . if !${PORT_OPTIONS:M32BIT}
  CONFIGURE_ARGS+=	--enable-only64bit
-@@ -71,10 +72,15 @@ PLIST_SUB+=	AMD64="@comment "
- PLIST_SUB+=	X86=""
+-PLIST_SUB+=		X86="@comment "
++PLIST_SUB+=	X86="@comment "
+ . else
+ .  if !exists(${LIB32_PATH})
+-IGNORE=			please either install the lib32 distribution or unset the 32BIT option
++IGNORE=The lib32 distribution was not found. Please install the lib32\
++distribution or run 'make config' and uncheck 32BIT option
+ .  endif
+-PLIST_SUB+=		X86=""
++PLIST_SUB+=	X86=""
+ . endif
+ .else
+-PLIST_SUB+=		AMD64="@comment " \
+-			X86=""
++PLIST_SUB+=	AMD64="@comment "
++PLIST_SUB+=	X86=""
  .endif
  
--.if !${PORT_OPTIONS:MDOCS}
- post-patch:
+-post-patch-DOCS-off:
++post-patch:
 +.if !${PORT_OPTIONS:MDOCS}
  	@${RM} -r ${WRKSRC}/docs/html
- .endif
++.endif
 +.if ${PORT_OPTIONS:MMANPAGES}
 +	${REINPLACE_CMD} -e \
 +		's|@XML_MAN_STYLES_CUSTOM@|share/xsl/docbook/manpages/docbook.xsl|g' \
 +		${WRKSRC}/docs/Makefile.am
 +.endif
  
- post-build:
- .if ${PORT_OPTIONS:MMANPAGES}
+-post-build-DOCS-on:
+-	cd ${WRKSRC}/docs && ${SETENV} ${MAKE_ENV} ${MAKE_CMD} html-docs
+-
+-post-build-MANPAGES-on:
++post-build:
++.if ${PORT_OPTIONS:MMANPAGES}
+ 	cd ${WRKSRC}/docs && ${SETENV} ${MAKE_ENV} ${MAKE_CMD} man-pages
++.endif
++.if ${PORT_OPTIONS:MDOCS}
++	cd ${WRKSRC}/docs && ${SETENV} ${MAKE_ENV} ${MAKE_CMD} html-docs
++.endif
+ 
+ .include <bsd.port.mk>
